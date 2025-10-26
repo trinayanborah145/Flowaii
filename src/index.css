@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Premium dark theme with golden accents */
+    --background: 0 0% 5.9%; /* #0F0F0F - Deep black */
+    --background-dark: 0 0% 3.9%; /* #0A0A0A - Darker black */
+    --background-card: 0 0% 12.2%; /* #1F1F1F - Card background */
+    --background-footer: 0 0% 0%; /* #000000 - Pure black footer */
+    
+    --foreground: 0 0% 100%; /* White text */
+    --foreground-muted: 0 0% 72.2%; /* #B8B8B8 - Muted gray text */
+
+    --card: 0 0% 12.2%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 12.2%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%; /* White for primary actions */
+    --primary-foreground: 0 0% 5.9%; /* Black text on white */
+
+    --secondary: 0 0% 12.2%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 12.2%;
+    --muted-foreground: 0 0% 72.2%;
+
+    --accent: 142 71% 45%; /* #22C55E - Modern green */
+    --accent-foreground: 0 0% 100%;
+
+    --green-bg: 0 0% 10.2%; /* #1A2A1A - Green background for profile */
+    --green-primary: 142 71% 45%; /* #22C55E - Main green */
+    --green-secondary: 142 71% 35%; /* #16A34A - Secondary green */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100% / 0.1; /* Subtle white border */
+    --input: 0 0% 12.2%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.5rem;
+
+    /* Glow effects */
+    --glow-accent: 142 71% 45% / 0.3;
+    --glow-card: 0 0% 100% / 0.05;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* Enhanced smooth scroll timing for slower, more elegant scrolling */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* Account for fixed navbar */
+  }
+
+  /* Make all scroll events smooth and slow */
+  * {
+    scroll-behavior: smooth !important;
+  }
+
+  /* Add smooth transitions to all interactive elements */
+  * {
+    transition-property: transform, opacity, color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-green-500 to-green-400 bg-clip-text text-transparent;
+  }
+
+  .card-glow {
+    box-shadow: 0 0 40px hsla(var(--glow-card));
+  }
+
+  .accent-glow {
+    box-shadow: 0 0 60px hsla(var(--glow-accent));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
